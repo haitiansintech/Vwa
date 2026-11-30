@@ -91,6 +91,20 @@
       "action": "audit_completed",
       "partyId": null,
       "detail": "Checked 3 CEP sources and 2 published party records; created 10 proposals."
+    },
+    {
+      "id": "event-cf9f6abee94e79e4",
+      "at": "2026-11-30T21:21:27.368Z",
+      "action": "source_check_failed",
+      "partyId": null,
+      "detail": "Response exceeds the 5242880-byte limit."
+    },
+    {
+      "id": "event-855d61bf1b6d0991",
+      "at": "2026-11-30T21:21:27.368Z",
+      "action": "audit_completed",
+      "partyId": null,
+      "detail": "Checked 4 CEP sources and 2 published party records; created 3 proposals."
     }
   ]
 }
