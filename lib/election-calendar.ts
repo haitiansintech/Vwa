@@ -1,6 +1,9 @@
 /** CEP's October 28 voting calendar and December 1 candidate-filing adjustments. */
 export const cepCalendar = {
   updated: 'December 3, 2026',
+  voterRegistrationDeadline: 'May 20, 2027',
+  voterRegistrationSourceUrl:
+    'https://cephaiti.ht/wp-content/uploads/2026/10/CALENDRIER-ACTUALISE-2026-2027.pdf#page=4',
   firstRound: 'July 18, 2027',
   secondRound: 'October 4, 2027',
   finalResults: 'October 23, 2027',

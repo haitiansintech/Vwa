@@ -105,7 +105,9 @@ export default function WhyThisElectionMattersPage() {
           <p>
             The CEP says a voter must be at least 18, be registered on the electoral roll, hold a
             national identification card (CIN), and retain full civil and political rights. The CEP
-            provides current information on registration centers and procedures in its public notices.
+            calendar schedules voter registration to close on{' '}
+            <strong>{cepCalendar.voterRegistrationDeadline}</strong>. Consult the CEP&apos;s latest
+            notices for current registration centers and procedures.
           </p>
           <p>
             Haitians abroad remain deeply connected to the country through family, civic life,
@@ -160,6 +162,12 @@ export default function WhyThisElectionMattersPage() {
             href={cepCalendar.filingNoticeUrl}
           >
             CEP candidate filing deadlines
+          </a>
+          <a
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            href={cepCalendar.voterRegistrationSourceUrl}
+          >
+            CEP voter registration schedule
           </a>
           <a
             className="font-medium text-primary underline-offset-4 hover:underline"

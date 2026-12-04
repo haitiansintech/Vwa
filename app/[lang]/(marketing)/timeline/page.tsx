@@ -68,6 +68,14 @@ const timelineItems = [
     pending: true,
   },
   {
+    date: cepCalendar.voterRegistrationDeadline,
+    title: 'Scheduled Voter Registration Deadline',
+    description:
+      'The CEP calendar schedules the close of voter registration and of the electoral register for this date. Check current CEP instructions for registration locations and hours.',
+    category: 'Voter registration',
+    pending: true,
+  },
+  {
     date: cepCalendar.firstRound,
     title: 'First-Round Election',
     description: 'First round of presidential and legislative elections.',
@@ -164,6 +172,12 @@ export default function TimelinePage() {
             href={cepCalendar.filingNoticeUrl}
           >
             CEP candidate filing deadlines
+          </a>
+          <a
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            href={cepCalendar.voterRegistrationSourceUrl}
+          >
+            CEP voter registration schedule
           </a>
           <a
             className="font-medium text-primary underline-offset-4 hover:underline"

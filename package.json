@@ -49,8 +49,7 @@
     "preview": "velite && next build && next start",
     "postinstall": "prisma generate",
     "check:types": "tsc --noEmit",
-    "mcp:vwa": "tsx mcp/vwa-mcp-server.ts",
-    "preinstall": "corepack enable"
+    "mcp:vwa": "tsx mcp/vwa-mcp-server.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",

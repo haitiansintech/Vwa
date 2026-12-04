@@ -59,7 +59,7 @@ export default function HomePage({ params: { lang } }: Props) {
         <div className="relative z-20 flex flex-col items-center justify-center px-4 pb-8 pt-28 text-center md:pb-12 md:pt-36">
           {/* Badge */}
           <div className="mb-6 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-medium tracking-wide text-white/90 backdrop-blur-sm">
-            Haiti 2026 Election
+            Haiti’s 2026–2027 Electoral Process
           </div>
 
           {/* Headline */}
@@ -182,7 +182,7 @@ export default function HomePage({ params: { lang } }: Props) {
               {
                 title: "Why This Election Matters",
                 description:
-                  "The historical context behind Haiti's 2026 election and what is at stake for the country.",
+                  "The historical context behind Haiti's 2026–2027 electoral process and what is at stake for the country.",
                 href: `/${lang}/why-this-election-matters`,
                 cta: "Read the context",
               },
