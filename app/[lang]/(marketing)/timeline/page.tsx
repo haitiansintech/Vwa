@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { cepCalendar } from '@/lib/election-calendar'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 
@@ -32,107 +33,70 @@ const timelineItems = [
     category: 'Legal Framework',
   },
   {
-    date: 'July 3-August 18, 2026',
-    title: 'Observers and Journalists Accredited',
+    date: 'July 20, 2026',
+    title: 'Voter Registration Opened',
     description:
-      'The official calendar sets this accreditation window. On August 11, the CEP invited media and election-observation organizations to submit applications.',
-    category: 'In Progress',
+      "The CEP launched registration on the electoral roll. Check the CEP’s latest notices for current registration centers and instructions.",
+    category: 'Completed milestone',
   },
   {
-    date: 'July 13-August 14, 2026',
-    title: 'Political Alliances Registered',
-    description:
-      'The calendar provides for the registration of political groupings and regroupings. The CEP reported 18 groupings registered and approved 15 of them; registration of regroupings runs August 10-14.',
-    category: 'In Progress',
+    date: 'October 6, 2026',
+    title: 'Electoral Decree Revised',
+    description: 'The revised electoral decree provided the basis for the new calendar.',
+    category: 'Legal Framework',
   },
   {
-    date: 'July 20-October 13, 2026',
-    title: 'Voter Registration',
-    description:
-      "The CEP launched voter registration on July 20 and is progressively opening Centres d'inscription et de vote (CIV) across the country. Registration on the electoral roll is required to vote.",
-    category: 'In Progress',
-  },
-  {
-    date: 'July 27, 2026',
-    title: 'New 2026-2027 Calendar Published',
-    description:
-      'The CEP replaced the earlier August and December election dates with a revised schedule extending through March 2027.',
+    date: 'October 28, 2026',
+    title: 'Revised 2026–2027 Calendar Published',
+    description: 'The CEP published the calendar that supersedes its earlier voting schedule.',
     category: 'Official Update',
   },
   {
-    date: 'August 20-October 2, 2026',
-    title: 'Candidate Registration',
-    description: 'Candidates for the upcoming elections are scheduled to file during this period.',
-    category: 'Upcoming',
-    pending: true,
-  },
-  {
-    date: 'October 5-December 12, 2026',
-    title: 'First-Round Campaign',
+    date: cepCalendar.nationalFilingDeadline,
+    title: 'National Candidate Documents Due',
     description:
-      'The campaign period for the first round of the presidential and legislative elections is scheduled to run for 69 days.',
-    category: 'Upcoming',
+      'Deadline for presidential, Senate, and Chamber of Deputies candidates to submit their documents. This is not a voter registration deadline.',
+    category: 'Candidate filing',
     pending: true,
   },
   {
-    date: 'November 13, 2026',
-    title: 'Electoral Lists Published',
-    description: 'The CEP is scheduled to publish the electoral lists 30 days before voting.',
-    category: 'Upcoming',
+    date: cepCalendar.localFilingDeadline,
+    title: 'Local Candidate Documents Due',
+    description:
+      'Deadline for local candidates to finalize online registration and submit their documents to the relevant electoral offices.',
+    category: 'Candidate filing',
     pending: true,
   },
   {
-    date: 'December 13, 2026',
+    date: cepCalendar.firstRound,
     title: 'First-Round Election',
-    description:
-      'The first round of the presidential and legislative elections is scheduled alongside a popular vote on proposed constitutional changes.',
-    category: 'Election',
+    description: 'First round of presidential and legislative elections.',
+    category: 'Scheduled election',
     pending: true,
   },
   {
-    date: 'December 19, 2026-January 9, 2027',
-    title: 'First-Round Results and Challenges',
+    date: cepCalendar.secondRound,
+    title: 'Second Round and Local Elections',
     description:
-      'Preliminary presidential and legislative results are scheduled for December 19, followed by a challenge period and final results on January 9.',
-    category: 'Results',
+      'Presidential and legislative runoffs where required, and elections for local authorities.',
+    category: 'Scheduled election',
     pending: true,
   },
   {
-    date: 'January 10-February 20, 2027',
-    title: 'Second-Round Campaign',
-    description:
-      'The campaign for any second-round presidential and legislative contests, as well as territorial elections, is scheduled during this period.',
-    category: 'Upcoming',
-    pending: true,
-  },
-  {
-    date: 'February 21, 2027',
-    title: 'Second Round and Territorial Elections',
-    description:
-      'The second round of the presidential and legislative elections, if required, and elections for territorial collectivities are scheduled for this date.',
-    category: 'Election',
-    pending: true,
-  },
-  {
-    date: 'March 7-12, 2027',
+    date: cepCalendar.finalResults,
     title: 'Final Results',
-    description:
-      'Final second-round presidential and legislative results are scheduled for March 7, followed by final territorial-election results on March 12.',
-    category: 'Results',
+    description: 'Scheduled publication of the final election results.',
+    category: 'Scheduled results',
     pending: true,
   },
 ]
-
-const cepCalendarUrl =
-  'https://cephaiti.ht/publication-officielle-du-calendrier-electoral-2026-2027/'
-const cepUpdatesUrl = 'https://cephaiti.ht/notes-communiques/'
 
 export default function TimelinePage() {
   return (
     <div className="container max-w-3xl py-12 md:py-20">
       <div className="mb-10">
         <div className="mb-4 text-sm font-medium text-muted-foreground">
-          Updated August 11, 2026
+          Updated {cepCalendar.updated}
         </div>
         <h1 className="font-heading text-4xl font-bold">Election Timeline</h1>
         <p className="mt-3 text-muted-foreground">
@@ -144,10 +108,10 @@ export default function TimelinePage() {
       <div className="mb-10 rounded-lg border border-amber-500/30 bg-amber-500/5 p-5">
         <h2 className="font-semibold">The schedule has changed</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The previously announced August 30 and December 6, 2026 election dates are no longer
-          current. On July 27, the CEP scheduled the first round for December 13, 2026 and the
-          second round for February 21, 2027. The CEP says meeting these dates depends on an
-          acceptable security environment and sufficient funding.
+          The earlier December 2026 voting date is no longer current. The CEP now schedules
+          the first presidential and legislative round for <strong>{cepCalendar.firstRound}</strong>{' '}
+          and the second round and local elections for <strong>{cepCalendar.secondRound}</strong>.
+          The December 2026 deadlines below apply to candidates filing paperwork, not to voters.
         </p>
       </div>
 
@@ -185,13 +149,25 @@ export default function TimelinePage() {
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           <a
             className="font-medium text-primary underline-offset-4 hover:underline"
-            href={cepCalendarUrl}
+            href={cepCalendar.calendarUrl}
           >
             Official 2026-2027 calendar
           </a>
           <a
             className="font-medium text-primary underline-offset-4 hover:underline"
-            href={cepUpdatesUrl}
+            href={cepCalendar.votingDatesUrl}
+          >
+            CEP voting dates
+          </a>
+          <a
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            href={cepCalendar.filingNoticeUrl}
+          >
+            CEP candidate filing deadlines
+          </a>
+          <a
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            href={cepCalendar.updatesUrl}
           >
             Latest CEP notices
           </a>
