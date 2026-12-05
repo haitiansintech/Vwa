@@ -24,7 +24,7 @@ const resources = [
   {
     title: "Why This Election Matters",
     description:
-      "Historical context and the significance of Haiti's 2025 election for diaspora Haitians.",
+      "Historical context and the significance of Haiti's 2026–2027 electoral process for Haitians at home and abroad.",
     href: "/why-this-election-matters",
     tag: "Context",
   },

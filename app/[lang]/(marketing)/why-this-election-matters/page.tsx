@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { cepCalendar } from '@/lib/election-calendar'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 
@@ -10,16 +11,12 @@ export const metadata: Metadata = {
     "Why Haiti's 2026-2027 electoral process matters and what the latest CEP updates mean.",
 }
 
-const cepCalendarUrl =
-  'https://cephaiti.ht/publication-officielle-du-calendrier-electoral-2026-2027/'
-const cepUpdatesUrl = 'https://cephaiti.ht/notes-communiques/'
-
 export default function WhyThisElectionMattersPage() {
   return (
     <article className="container max-w-3xl py-12 md:py-20">
       <header className="mb-12">
         <div className="mb-4 text-sm font-medium text-muted-foreground">
-          Updated August 11, 2026
+          Updated {cepCalendar.updated}
         </div>
         <h1 className="font-heading text-4xl font-bold leading-tight sm:text-5xl">
           Why This Election Matters
@@ -55,21 +52,21 @@ export default function WhyThisElectionMattersPage() {
         <section>
           <h2>What Has Changed</h2>
           <p>
-            The electoral process has moved beyond preliminary planning. A revised electoral decree
-            was adopted on June 2, 2026 and later amended. The CEP published its definitive list of
-            political parties on July 9, launched voter registration on July 20, and published a new
-            2026-2027 electoral calendar on July 27.
+            The CEP published a revised electoral calendar on October 28, 2026, following the
+            revised electoral decree of October 6. It supersedes the earlier schedule for voting
+            in December 2026.
           </p>
           <p>
-            Under that calendar, the first round of presidential and legislative elections is
-            scheduled for December 13, 2026, together with a popular vote on proposed constitutional
-            changes. Any second round, along with elections for territorial collectivities, is
-            scheduled for February 21, 2027. Final results are expected in March 2027.
+            The first round of presidential and legislative elections is scheduled for{' '}
+            <strong>{cepCalendar.firstRound}</strong>. The second round, where required, and local
+            elections are scheduled for <strong>{cepCalendar.secondRound}</strong>. The CEP
+            schedules publication of final results for {cepCalendar.finalResults}.
           </p>
           <p>
-            Recent CEP activity also includes the progressive opening of voter-registration centers,
-            the review of political alliances, and the launch of accreditation for journalists and
-            election observers. These are tangible operational steps, not only promised dates.
+            The December 2026 deadlines are for candidates, not voters. National candidates must
+            submit documents by {cepCalendar.nationalFilingDeadline}. Local candidates have until{' '}
+            {cepCalendar.localFilingDeadline} to finalize online registration and file their
+            documents.
           </p>
         </section>
 
@@ -98,15 +95,8 @@ export default function WhyThisElectionMattersPage() {
         <section>
           <h2>The Calendar Is Official, but Conditional</h2>
           <p>
-            The new dates replace the earlier plan for elections on August 30 and December 6, 2026.
-            In publishing the revised calendar, the CEP explicitly stated that meeting its deadlines
-            depends on an acceptable security environment and the availability of sufficient
-            funding.
-          </p>
-          <p>
-            That condition matters. The calendar is the current official plan, not a guarantee. Vwa
-            will distinguish between scheduled milestones, completed steps, and any future changes
-            announced by the CEP.
+            The CEP calendar sets the official schedule, not a guarantee. Consult the CEP’s
+            latest notices before making plans, since dates and voting procedures can change.
           </p>
         </section>
 
@@ -114,17 +104,16 @@ export default function WhyThisElectionMattersPage() {
           <h2>Voter Registration and the Diaspora</h2>
           <p>
             The CEP says a voter must be at least 18, be registered on the electoral roll, hold a
-            national identification card (CIN), and retain full civil and political rights. Voter
-            registration began on July 20 and is scheduled to continue through October 13, 2026,
-            with registration-and-voting centers opening progressively across Haiti.
+            national identification card (CIN), and retain full civil and political rights. The CEP
+            calendar schedules voter registration to close on{' '}
+            <strong>{cepCalendar.voterRegistrationDeadline}</strong>. Consult the CEP&apos;s latest
+            notices for current registration centers and procedures.
           </p>
           <p>
             Haitians abroad remain deeply connected to the country through family, civic life,
             investment, and remittances. However, citizenship alone should not be treated as
-            confirmation that a person can vote from abroad. As of this update, the CEP has not
-            published a complete, operational overseas voting process. Diaspora voters should wait
-            for official instructions on registration locations, required documents, and where a
-            ballot may be cast.
+            confirmation that a person can vote from abroad. If you live abroad, consult the CEP for any applicable instructions on registration,
+            required documents, and where a ballot may be cast.
           </p>
         </section>
 
@@ -152,19 +141,37 @@ export default function WhyThisElectionMattersPage() {
 
       <div className="mt-8 rounded-lg border border-muted-foreground/20 p-4 text-xs text-muted-foreground">
         <p>
-          This page reflects official information available on August 11, 2026. Election dates and
+          This page reflects official information available on {cepCalendar.updated}. Election dates and
           procedures may change.
         </p>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           <a
             className="font-medium text-primary underline-offset-4 hover:underline"
-            href={cepCalendarUrl}
+            href={cepCalendar.calendarUrl}
           >
             Official CEP calendar
           </a>
           <a
             className="font-medium text-primary underline-offset-4 hover:underline"
-            href={cepUpdatesUrl}
+            href={cepCalendar.votingDatesUrl}
+          >
+            CEP voting dates
+          </a>
+          <a
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            href={cepCalendar.filingNoticeUrl}
+          >
+            CEP candidate filing deadlines
+          </a>
+          <a
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            href={cepCalendar.voterRegistrationSourceUrl}
+          >
+            CEP voter registration schedule
+          </a>
+          <a
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            href={cepCalendar.updatesUrl}
           >
             Latest CEP notices
           </a>
