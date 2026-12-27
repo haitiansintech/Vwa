@@ -8,7 +8,6 @@ export const cepCalendar = {
   secondRound: 'October 4, 2027',
   finalResults: 'October 23, 2027',
   nationalFilingDeadline: 'December 10, 2026',
-  localFilingDeadline: 'December 30, 2026', // Removed after both consumers are updated.
   localRegistrationDeadline: 'January 30, 2027',
   localDocumentsDeadline: 'March 1, 2027',
   nationalPreliminaryListPublished: 'December 27, 2026',
