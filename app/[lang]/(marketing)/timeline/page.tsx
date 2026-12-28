@@ -172,7 +172,7 @@ export default function TimelinePage({ params: { lang } }: Props) {
             </div>
             <p className="mt-0.5 text-sm font-medium text-muted-foreground">{item.date}</p>
             <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
-            {item.source && <a className="mt-2 inline-block text-sm font-medium text-primary underline" href={item.source}>{tr('Official CEP notice', 'Avi ofisyèl KEP')}</a>}
+            {item.source && <a className="mt-2 inline-block text-sm font-medium text-primary underline" href={item.source}>{item.source === cepCalendar.amendedCalendarUrl ? tr('Calendar for the scheduled national list date only; local dates in this PDF are outdated.', 'Kalandriye pou dat prevwa lis nasyonal la sèlman; dat lokal nan PDF sa a pa ajou.') : tr('Official CEP notice', 'Avi ofisyèl KEP')}</a>}
           </div>
         ))}
       </div>
@@ -198,7 +198,7 @@ export default function TimelinePage({ params: { lang } }: Props) {
             className="font-medium text-primary underline-offset-4 hover:underline"
             href={cepCalendar.filingNoticeUrl}
           >
-            {tr("CEP national candidate filing notice", "Dat limit dokiman kandida nasyonal yo")}
+            {tr("December notice: national filing date only. Note 131 supersedes its local dates.", "Avi desanm nan: pou dat limit kandida nasyonal yo sèlman. Nòt 131 ranplase dat pou kandida lokal yo.")}
           </a>
           <a
             className="font-medium text-primary underline-offset-4 hover:underline"
