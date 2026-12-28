@@ -30,6 +30,9 @@ for (const lang of ['en', 'ht'] as const) {
       assert.ok(!html.includes('December 30, 2026'))
       assert.ok(!html.includes('30 desanm 2026'))
       assert.ok(html.includes(lang === 'ht' ? 'lis preliminè' : 'preliminary lists') || html.includes(lang === 'ht' ? 'Lis preliminè' : 'Preliminary Candidate Lists'))
+      assert.ok(html.includes(`href="/${lang}/eligibility"`), 'eligibility navigation must preserve language')
+      const nextPage = name === 'timeline' ? 'resources' : 'timeline'
+      assert.ok(html.includes(`href="/${lang}/${nextPage}"`), 'related navigation must preserve language')
     })
   }
 }
