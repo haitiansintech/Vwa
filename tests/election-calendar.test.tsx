@@ -26,6 +26,7 @@ for (const lang of ['en', 'ht'] as const) {
       assert.ok(html.includes(cepCalendar.localFilingNoticeUrl))
       assert.ok(html.includes(cepCalendar.nationalPreliminaryListUrl))
       assert.ok(html.includes(lang === 'ht' ? 'dat limit pou enskripsyon elektè yo' : 'not a voter registration deadline') || html.includes(lang === 'en' ? 'not voter registration deadlines' : 'dat limit pou enskripsyon elektè yo'))
+      assert.ok(html.includes(lang === 'ht' ? 'Nòt 131 ranplase dat pou kandida lokal yo' : 'Note 131 supersedes its local dates'))
       assert.ok(!html.includes('December 30, 2026'))
       assert.ok(!html.includes('30 desanm 2026'))
       assert.ok(html.includes(lang === 'ht' ? 'lis preliminè' : 'preliminary lists') || html.includes(lang === 'ht' ? 'Lis preliminè' : 'Preliminary Candidate Lists'))
